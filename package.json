@@ -18,7 +18,12 @@
     "db:down": "docker compose down",
     "db:logs": "docker compose logs -f postgres",
     "app:up": "docker compose up --build -d",
-    "app:down": "docker compose down"
+    "app:down": "docker compose down",
+    "typeorm": "typeorm",
+    "migration:create": "typeorm migration:create",
+    "migration:generate": "npm run build && typeorm migration:generate -d dist/data-source.js",
+    "migration:run": "npm run build && typeorm migration:run -d dist/data-source.js",
+    "migration:revert": "npm run build && typeorm migration:revert -d dist/data-source.js"
   },
   "dependencies": {
     "@DenHelloWorld/service-protos": "^1.0.6",
@@ -41,6 +46,7 @@
     "@nestjs/schematics": "^12.0.0",
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
+    "dotenv": "^18.0.10",
     "oxlint": "^1.58.0",
     "oxlint-tsgolint": "^7.0.2001",
     "prettier": "^3.4.2",
