@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { createDatabaseOptions } from './database.config';
+import { LibraryModule } from './library/library.module';
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { createDatabaseOptions } from './database.config';
         synchronize: false,
       }),
     }),
-    // TODO: import your books/borrow-records module here once it exists
+    LibraryModule,
   ],
 })
 export class AppModule {}
