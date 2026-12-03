@@ -1,5 +1,8 @@
 FROM node:20-alpine AS builder
 
+ARG GH_TOKEN
+ENV GH_TOKEN=${GH_TOKEN}
+
 WORKDIR /app
 
 COPY npmrc.sh package*.json tsconfig*.json ./

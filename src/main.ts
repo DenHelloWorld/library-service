@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { join } from 'path';
 import { AppModule } from './app.module';
+import { createRpcValidationPipe } from './common/rpc-validation.pipe';
 
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
@@ -31,6 +32,8 @@ async function bootstrap() {
       },
     },
   );
+
+  app.useGlobalPipes(createRpcValidationPipe());
 
   await app.listen();
   logger.log(`gRPC LibraryService is running on ${url}`);
