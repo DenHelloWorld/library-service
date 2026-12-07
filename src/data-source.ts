@@ -2,10 +2,10 @@ import { config } from 'dotenv';
 import { DataSource } from 'typeorm';
 import { createDatabaseOptions } from './database.config';
 
-const { parsed: env = {} } = config();
+config();
 
 export default new DataSource({
-  ...createDatabaseOptions((key, def) => env[key] ?? def),
+  ...createDatabaseOptions((key, def) => process.env[key] ?? def),
   migrations: ['dist/migrations/*.js'],
   synchronize: false,
 });
