@@ -33,7 +33,7 @@ function getPostgresErrorCode(exception: unknown): string | undefined {
 
 @Catch()
 export class GrpcExceptionFilter extends BaseRpcExceptionFilter {
-  catch(exception: unknown, host: ArgumentsHost): Observable<never> {
+  public catch(exception: unknown, host: ArgumentsHost): Observable<never> {
     if (exception instanceof RpcException) {
       return throwError(() => exception.getError());
     }

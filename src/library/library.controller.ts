@@ -21,27 +21,27 @@ export class LibraryController {
   constructor(private readonly libraryService: LibraryService) {}
 
   @GrpcMethod('LibraryService', 'CreateBook')
-  createBook(data: CreateBookDto): Promise<CreateBookResponse> {
+  public createBook(data: CreateBookDto): Promise<CreateBookResponse> {
     return this.libraryService.createBook(data);
   }
 
   @GrpcMethod('LibraryService', 'GetBook')
-  getBook(data: GetBookDto): Promise<GetBookResponse> {
+  public getBook(data: GetBookDto): Promise<GetBookResponse> {
     return this.libraryService.getBook(data);
   }
 
   @GrpcMethod('LibraryService', 'ListBooks')
-  listBooks(data: ListBooksDto): Promise<ListBooksResponse> {
+  public listBooks(data: ListBooksDto): Promise<ListBooksResponse> {
     return this.libraryService.listBooks(data);
   }
 
   @GrpcMethod('LibraryService', 'BorrowBook')
-  borrowBook(data: BorrowBookDto): Promise<BorrowBookResponse> {
+  public borrowBook(data: BorrowBookDto): Promise<BorrowBookResponse> {
     return this.libraryService.borrowBook(data);
   }
 
   @GrpcMethod('LibraryService', 'ReturnBook')
-  returnBook(data: ReturnBookDto): Promise<ReturnBookResponse> {
+  public returnBook(data: ReturnBookDto): Promise<ReturnBookResponse> {
     return this.libraryService.returnBook(data);
   }
 }

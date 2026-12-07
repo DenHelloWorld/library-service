@@ -5,25 +5,24 @@ import { join } from 'path';
 import { AppModule } from './app.module';
 import { createRpcValidationPipe } from './common/rpc-validation.pipe';
 
-async function bootstrap() {
+async function bootstrap(): Promise<void> {
   const logger = new Logger('Bootstrap');
-  const port = process.env.LIBRARY_SERVICE_PORT || 50052;
+  const port = process.env.LIBRARY_SERVICE_PORT ?? 50052;
   const url = `0.0.0.0:${port}`;
 
-  const app = await NestFactory.createMicroservice<MicroserviceOptions>(
-    AppModule,
-    {
-      transport: Transport.GRPC,
-      options: {
-        package: 'library.v1',
-        protoPath: join(process.cwd(), 'dist/proto/library/library.proto'),
-        loader: {
-          includeDirs: [join(process.cwd(), 'dist')],
-        },
-        url,
+  const options: MicroserviceOptions = {
+    transport: Transport.GRPC,
+    options: {
+      package: 'library.v1',
+      protoPath: join(process.cwd(), 'dist/proto/library/library.proto'),
+      loader: {
+        includeDirs: [join(process.cwd(), 'dist')],
       },
+      url,
     },
-  );
+  };
+
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, options);
 
   app.useGlobalPipes(createRpcValidationPipe());
 

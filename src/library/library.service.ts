@@ -18,6 +18,7 @@ import {
 import { Book } from '../generated/proto/library/book';
 import { BorrowRecord } from '../generated/proto/library/borrow_record';
 import { BookEntity } from '../books/entities/book.entity';
+import { BorrowRecordRow } from './library.model';
 import { toTimestamp } from '../common/timestamp.util';
 
 @Injectable()
@@ -27,7 +28,7 @@ export class LibraryService {
     @InjectRepository(BookEntity) private readonly bookRepository: Repository<BookEntity>,
   ) {}
 
-  async createBook(request: CreateBookRequest): Promise<CreateBookResponse> {
+  public async createBook(request: CreateBookRequest): Promise<CreateBookResponse> {
     const book = this.bookRepository.create({
       title: request.title,
       author: request.author,
@@ -36,23 +37,23 @@ export class LibraryService {
       availableCopies: request.totalCopies,
     });
     const saved = await this.bookRepository.save(book);
-    return { data: this.toBookPayload(saved) };
+    return { data: this.toBook(saved) };
   }
 
-  async getBook(request: GetBookRequest): Promise<GetBookResponse> {
+  public async getBook(request: GetBookRequest): Promise<GetBookResponse> {
     const book = await this.bookRepository.findOneBy({ id: request.id });
     if (!book) {
       throw new RpcException({ code: status.NOT_FOUND, message: 'Book not found' });
     }
-    return { data: this.toBookPayload(book) };
+    return { data: this.toBook(book) };
   }
 
-  async listBooks(_: ListBooksRequest): Promise<ListBooksResponse> {
+  public async listBooks(_request: ListBooksRequest): Promise<ListBooksResponse> {
     const books = await this.bookRepository.find();
-    return { data: books.map((book) => this.toBookPayload(book)) };
+    return { data: books.map((book) => this.toBook(book)) };
   }
 
-  async borrowBook(request: BorrowBookRequest): Promise<BorrowBookResponse> {
+  public async borrowBook(request: BorrowBookRequest): Promise<BorrowBookResponse> {
     const queryRunner = this.dataSource.createQueryRunner();
     await queryRunner.connect();
     await queryRunner.startTransaction();
@@ -82,7 +83,7 @@ export class LibraryService {
 
       await queryRunner.commitTransaction();
 
-      return { data: this.toBorrowRecordPayload(inserted[0]) };
+      return { data: this.toBorrowRecord(inserted[0]) };
     } catch (error) {
       await queryRunner.rollbackTransaction();
       throw error;
@@ -91,7 +92,7 @@ export class LibraryService {
     }
   }
 
-  async returnBook(request: ReturnBookRequest): Promise<ReturnBookResponse> {
+  public async returnBook(request: ReturnBookRequest): Promise<ReturnBookResponse> {
     const queryRunner = this.dataSource.createQueryRunner();
     await queryRunner.connect();
     await queryRunner.startTransaction();
@@ -119,7 +120,7 @@ export class LibraryService {
 
       await queryRunner.commitTransaction();
 
-      return { data: this.toBorrowRecordPayload(updatedRecords[0]) };
+      return { data: this.toBorrowRecord(updatedRecords[0]) };
     } catch (error) {
       await queryRunner.rollbackTransaction();
       throw error;
@@ -128,7 +129,7 @@ export class LibraryService {
     }
   }
 
-  private toBookPayload(book: BookEntity): Book {
+  private toBook(book: BookEntity): Book {
     return {
       id: book.id,
       title: book.title,
@@ -141,17 +142,9 @@ export class LibraryService {
     };
   }
 
-  private toBorrowRecordPayload(row: {
-    id: string;
-    bookId: string;
-    customerId: string;
-    borrowedAt: Date;
-    returnedAt: Date | null;
-  }): BorrowRecord {
+  private toBorrowRecord(row: BorrowRecordRow): BorrowRecord {
     return {
-      id: row.id,
-      bookId: row.bookId,
-      customerId: row.customerId,
+      ...row,
       borrowedAt: toTimestamp(row.borrowedAt),
       returnedAt: row.returnedAt ? toTimestamp(row.returnedAt) : undefined,
     };
