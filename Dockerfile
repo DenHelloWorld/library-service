@@ -1,12 +1,10 @@
 FROM node:20-alpine AS builder
 
-ARG GH_TOKEN
-ENV GH_TOKEN=${GH_TOKEN}
-
 WORKDIR /app
 
-COPY npmrc.sh package*.json tsconfig*.json ./
-RUN chmod +x ./npmrc.sh && sh ./npmrc.sh
+RUN apk add --no-cache protobuf protobuf-dev bash
+
+COPY package*.json tsconfig*.json ./
 RUN npm ci
 
 COPY . .

@@ -14,9 +14,9 @@ import {
   BorrowBookResponse,
   ReturnBookRequest,
   ReturnBookResponse,
-} from '@DenHelloWorld/service-protos/dist/proto/library/library';
-import { Book } from '@DenHelloWorld/service-protos/dist/proto/library/book';
-import { BorrowRecord } from '@DenHelloWorld/service-protos/dist/proto/library/borrow_record';
+} from '../generated/proto/library/library';
+import { Book } from '../generated/proto/library/book';
+import { BorrowRecord } from '../generated/proto/library/borrow_record';
 import { BookEntity } from '../books/entities/book.entity';
 import { toTimestamp } from '../common/timestamp.util';
 

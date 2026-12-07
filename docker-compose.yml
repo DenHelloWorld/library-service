@@ -19,8 +19,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      args:
-        GH_TOKEN: ${GH_TOKEN}
     restart: always
     env_file:
       - .env

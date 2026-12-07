@@ -6,7 +6,7 @@ import {
   ListBooksResponse,
   BorrowBookResponse,
   ReturnBookResponse,
-} from '@DenHelloWorld/service-protos/dist/proto/library/library';
+} from '../generated/proto/library/library';
 import { LibraryService } from './library.service';
 import { GrpcExceptionFilter } from './grpc-exception.filter';
 import { CreateBookDto } from './dto/create-book.dto';

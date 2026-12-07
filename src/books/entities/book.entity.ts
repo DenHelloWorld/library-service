@@ -5,7 +5,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { Book } from '@DenHelloWorld/service-protos/dist/proto/library/book';
+import { Book } from '../../generated/proto/library/book';
 
 @Entity('books')
 export class BookEntity implements Omit<Book, 'id' | 'createdAt' | 'updatedAt'> {

@@ -4,7 +4,7 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { BorrowRecord } from '@DenHelloWorld/service-protos/dist/proto/library/borrow_record';
+import { BorrowRecord } from '../../generated/proto/library/borrow_record';
 
 @Entity('borrow_records')
 export class BorrowRecordEntity

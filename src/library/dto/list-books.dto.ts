@@ -1,3 +1,3 @@
-import { ListBooksRequest } from '@DenHelloWorld/service-protos/dist/proto/library/library';
+import { ListBooksRequest } from '../../generated/proto/library/library';
 
 export class ListBooksDto implements ListBooksRequest {}

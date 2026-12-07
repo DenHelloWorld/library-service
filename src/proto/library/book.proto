@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package library.v1;
+
+import "google/protobuf/timestamp.proto";
+
+message Book {
+  string id = 1;
+  string title = 2;
+  string author = 3;
+  int32 year = 4;
+  int32 total_copies = 5;
+  int32 available_copies = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}

@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package library.v1;
+
+import "proto/library/book.proto";
+import "proto/library/borrow_record.proto";
+
+message CreateBookRequest {
+  string title = 1;
+  string author = 2;
+  int32 year = 3;
+  int32 total_copies = 4;
+}
+
+message CreateBookResponse {
+  Book data = 1;
+}
+
+message GetBookRequest {
+  string id = 1;
+}
+
+message GetBookResponse {
+  Book data = 1;
+}
+
+message ListBooksRequest {}
+
+message ListBooksResponse {
+  repeated Book data = 1;
+}
+
+message BorrowBookRequest {
+  string book_id = 1;
+  string customer_id = 2;
+}
+
+message BorrowBookResponse {
+  BorrowRecord data = 1;
+}
+
+message ReturnBookRequest {
+  string book_id = 1;
+  string customer_id = 2;
+}
+
+message ReturnBookResponse {
+  BorrowRecord data = 1;
+}
+
+service LibraryService {
+  rpc CreateBook(CreateBookRequest) returns (CreateBookResponse);
+  rpc GetBook(GetBookRequest) returns (GetBookResponse);
+  rpc ListBooks(ListBooksRequest) returns (ListBooksResponse);
+  rpc BorrowBook(BorrowBookRequest) returns (BorrowBookResponse);
+  rpc ReturnBook(ReturnBookRequest) returns (ReturnBookResponse);
+}

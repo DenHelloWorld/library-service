@@ -16,17 +16,9 @@ async function bootstrap() {
       transport: Transport.GRPC,
       options: {
         package: 'library.v1',
-        protoPath: join(
-          process.cwd(),
-          'node_modules/@DenHelloWorld/service-protos/dist/src/proto/library/library.proto',
-        ),
+        protoPath: join(process.cwd(), 'dist/proto/library/library.proto'),
         loader: {
-          includeDirs: [
-            join(
-              process.cwd(),
-              'node_modules/@DenHelloWorld/service-protos/dist/src',
-            ),
-          ],
+          includeDirs: [join(process.cwd(), 'dist')],
         },
         url,
       },

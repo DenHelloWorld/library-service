@@ -1,5 +1,5 @@
 import { IsNotEmpty, IsString, IsUUID } from 'class-validator';
-import { BorrowBookRequest } from '@DenHelloWorld/service-protos/dist/proto/library/library';
+import { BorrowBookRequest } from '../../generated/proto/library/library';
 
 export class BorrowBookDto implements BorrowBookRequest {
   @IsUUID()

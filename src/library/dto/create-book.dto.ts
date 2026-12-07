@@ -1,5 +1,5 @@
 import { IsInt, IsNotEmpty, IsString, Min } from 'class-validator';
-import { CreateBookRequest } from '@DenHelloWorld/service-protos/dist/proto/library/library';
+import { CreateBookRequest } from '../../generated/proto/library/library';
 
 export class CreateBookDto implements CreateBookRequest {
   @IsString()

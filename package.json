@@ -7,10 +7,13 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
+    "prebuild": "npm run proto:gen",
     "deploy": "nest deploy",
+    "proto:gen": "bash scripts/generate-proto.sh",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
+    "prestart:dev": "npm run proto:gen",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "oxlint --type-aware src/",
@@ -26,7 +29,6 @@
     "migration:revert": "npm run build && typeorm migration:revert -d dist/data-source.js"
   },
   "dependencies": {
-    "@DenHelloWorld/service-protos": "^1.0.7",
     "@grpc/grpc-js": "^1.14.7",
     "@grpc/proto-loader": "^0.8.1",
     "@nestjs/common": "^12.0.1",
@@ -54,6 +56,7 @@
     "prettier": "^3.4.2",
     "source-map-support": "^0.5.21",
     "ts-loader": "^9.5.2",
+    "ts-proto": "^2.23.11",
     "typescript": "^6.0.2"
   }
 }
